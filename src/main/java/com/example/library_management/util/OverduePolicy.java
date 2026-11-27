@@ -22,18 +22,18 @@ public final class OverduePolicy {
 
     // Chỉ tính ngày quá hạn khi bản ghi vẫn đang giữ sách.
     public static long overdueDays(BorrowRecord record) {
-        if (record == null || record.getDueDate() == null) {
+        if (record == null || record.getDueDate() == null || record.getStatus() == null) {
             return 0;
         }
 
-        boolean holding =
-                record.getStatus() == BorrowStatus.BORROWED
-                        || record.getStatus() == BorrowStatus.OVERDUE;
-
-        if (!holding) {
-            return 0;
-        }
-
-        return lateDays(record.getDueDate(), LocalDate.now());
+        return switch (record.getStatus()) {
+            case BORROWED, OVERDUE -> lateDays(record.getDueDate(), LocalDate.now());
+            case LOST -> record.getLostDate() != null
+                    ? lateDays(record.getDueDate(), record.getLostDate())
+                    : 0;
+            case RETURNED -> record.getReturnDate() != null
+                    ? lateDays(record.getDueDate(), record.getReturnDate())
+                    : 0;
+        };
     }
 }
