@@ -92,4 +92,22 @@ public class BookController {
                 .result(bookService.searchBooks(keyword, categoryId, pageable))
                 .build();
     }
+
+    // NGUNG LUU HANH SACH
+    @PatchMapping("/{id}/discontinue")
+    @PreAuthorize("hasAuthority('book:update')")
+    public ApiResponse<BookResponse> discontinueBook(@PathVariable Long id) {
+        return ApiResponse.<BookResponse>builder()
+                .result(bookService.discontinueBook(id))
+                .build();
+    }
+
+    // KHOI PHUC SACH DA NGUNG LUU HANH
+    @PatchMapping("/{id}/restore")
+    @PreAuthorize("hasAuthority('book:update')")
+    public ApiResponse<BookResponse> restoreBook(@PathVariable Long id) {
+        return ApiResponse.<BookResponse>builder()
+                .result(bookService.restoreBook(id))
+                .build();
+    }
 }

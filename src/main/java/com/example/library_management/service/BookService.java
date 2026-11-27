@@ -252,4 +252,39 @@ public class BookService {
         return bookRepository.searchBooksByCategory(categoryId, normalizedKeyword, pageable)
                 .map(book -> enrich(bookMapper.toBookResponse(book), book.getId()));
     }
+
+    // NGUNG LUU HANH SACH (chuyen sang DISCONTINUED)
+    @Transactional
+    public BookResponse discontinueBook(Long id) {
+        Book book = bookRepository.findByIdForUpdate(id)
+                .orElseThrow(() -> new AppException(ErrorCode.BOOK_NOT_EXISTED));
+
+        if (book.getStatus() == BookStatus.DISCONTINUED) {
+            return enrich(bookMapper.toBookResponse(book), book.getId());
+        }
+
+        // Chan neu dang co don dat truoc PENDING / ACCEPTED chua xu ly
+        if (reservationRepository.existsByBookIdAndStatusIn(id, ACTIVE_STATUSES)) {
+            throw new AppException(ErrorCode.BOOK_HAS_ACTIVE_RESERVATIONS);
+        }
+
+        book.setStatus(BookStatus.DISCONTINUED);
+        Book saved = bookRepository.save(book);
+        return enrich(bookMapper.toBookResponse(saved), saved.getId());
+    }
+
+    // KHOI PHUC SACH TU DISCONTINUED -> AVAILABLE / OUT_OF_STOCK
+    @Transactional
+    public BookResponse restoreBook(Long id) {
+        Book book = bookRepository.findByIdForUpdate(id)
+                .orElseThrow(() -> new AppException(ErrorCode.BOOK_NOT_EXISTED));
+
+        if (book.getStatus() != BookStatus.DISCONTINUED) {
+            return enrich(bookMapper.toBookResponse(book), book.getId());
+        }
+
+        book.setStatus(computeStatus(book.getAvailableCopies()));
+        Book saved = bookRepository.save(book);
+        return enrich(bookMapper.toBookResponse(saved), saved.getId());
+    }
 }
