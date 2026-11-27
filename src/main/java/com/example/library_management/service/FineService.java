@@ -170,6 +170,7 @@ public class FineService {
             if (fine.getStatus() == FineStatus.UNPAID) {
                 fine.setAmount(amount);
                 fine.setNote(truncate(note));
+                fine.setIssuedDate(issuedDate);
                 fineRepository.save(fine);
             }
             return;
