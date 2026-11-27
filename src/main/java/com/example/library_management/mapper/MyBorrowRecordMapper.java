@@ -2,6 +2,7 @@ package com.example.library_management.mapper;
 
 import com.example.library_management.dto.response.MyBorrowRecordResponse;
 import com.example.library_management.entity.BorrowRecord;
+import com.example.library_management.enums.BorrowStatus;
 import com.example.library_management.util.OverduePolicy;
 import org.mapstruct.Mapper;
 import org.mapstruct.Mapping;
@@ -13,7 +14,6 @@ import org.mapstruct.Mapping;
 public interface MyBorrowRecordMapper {
 
     @Mapping(target = "processedByUsername", source = "processedBy.username")
-    @Mapping(target = "issuedByUsername", source = "issuedBy.username")
     @Mapping(target = "receivedByUsername", source = "receivedBy.username")
     @Mapping(target = "reservationId", source = "reservation.id")
     @Mapping(target = "overdue", ignore = true)
@@ -30,8 +30,10 @@ public interface MyBorrowRecordMapper {
 
         if (response != null && borrowRecord != null) {
             long days = OverduePolicy.overdueDays(borrowRecord);
+            boolean holding = borrowRecord.getStatus() == BorrowStatus.BORROWED
+                    || borrowRecord.getStatus() == BorrowStatus.OVERDUE;
 
-            response.setOverdue(days > 0);
+            response.setOverdue(holding && days > 0);
             response.setOverdueDays(days);
         }
 

@@ -13,7 +13,6 @@ import org.mapstruct.Mapping;
 public interface BorrowRecordMapper {
 
     @Mapping(target = "processedByUsername", source = "processedBy.username")
-    @Mapping(target = "issuedByUsername", source = "issuedBy.username")
     @Mapping(target = "receivedByUsername", source = "receivedBy.username")
     @Mapping(target = "reservationId", source = "reservation.id")
     @Mapping(target = "overdueDays", ignore = true)

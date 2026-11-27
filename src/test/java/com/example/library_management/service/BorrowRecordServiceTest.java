@@ -171,7 +171,6 @@ class BorrowRecordServiceTest {
         assertSame(book, saved.getBook());
         assertEquals(today, saved.getBorrowDate());
         assertEquals(today.plusDays(7), saved.getDueDate());
-        assertSame(staff, saved.getIssuedBy());
         assertSame(staff, saved.getProcessedBy());
         assertSame(reservation, saved.getReservation());
 

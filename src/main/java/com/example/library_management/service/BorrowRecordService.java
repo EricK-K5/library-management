@@ -129,7 +129,6 @@ public class BorrowRecordService {
                 .borrowDate(today)
                 .dueDate(today.plusDays(BORROW_DAYS))
                 .processedBy(staff)
-                .issuedBy(staff)
                 .reservation(reservation)
                 .build();
 

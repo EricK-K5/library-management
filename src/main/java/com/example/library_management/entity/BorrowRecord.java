@@ -52,10 +52,6 @@ public class BorrowRecord {
     @JoinColumn(name = "processed_by")
     private User processedBy;
 
-    // Thu thu GIAO sach (ghi luc handover). Khong bi ghi de khi tra sach, khac voi processedBy
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "issued_by")
-    private User issuedBy;
 
     // Thu thu NHAN LAI sach (ghi luc tra sach). Null khi chua tra, hoac record cu / mat sach
     @ManyToOne(fetch = FetchType.LAZY)
